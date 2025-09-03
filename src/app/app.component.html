@@ -1,0 +1,29 @@
+{{title}}
+@if (lastClicked){
+  <p>Clickeado: {{lastClicked}}</p>
+}
+
+<button (click)="addElement('p')">Agregar párrafo</button>
+<button (click)="addElement('div')">Agregar div</button>
+<button (click)="addElement('button')">Agregar botón</button>
+<button (click)="switchInside()">Agregar dentro de anterior</button>
+<button (click)="changeSize()">Cambiar Tamano</button>
+
+<div style="border: solid 2px black;">
+  @for (element of elementList; track $index) {
+    <app-created-element 
+      [tag]="element.tag" 
+      [text]="element.text" 
+      [parent]="element.parent"
+      (created)="setLastCreated($event)"
+      (clicked)="handleClicked($event)">
+    </app-created-element>
+  }
+</div>
+
+<ul>
+  @for (element of elementList; track $index) {
+    <li>{{ element.tag }} - {{ element.text }}</li>
+  }
+</ul>
+{{insideOf}}
